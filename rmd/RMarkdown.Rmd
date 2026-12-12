@@ -1,0 +1,95 @@
+---
+title: "RMarkdown"
+author: "Andrey Kuznetsov"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+[ссылка на github-репозиторий](https://github.com/hmniaq/study_R)
+
+# The Effect of Elevated Body Mass Index on Ischemic Heart Disease Risk: Causal Estimates from a Mendelian Randomisation Approach
+
+**Børge G. Nordestgaard, Tom M. Palmer, Marianne Benn, Jeppe Zacho, Anne Tybjærg-Hansen, George Davey Smith, Nicholas J. Timpson**
+
+## Abstract
+
+**Background:** Adiposity, assessed as elevated body mass index (BMI), is associated with increased risk of ischemic heart
+disease (IHD); however, whether this is causal is unknown. We tested the hypothesis that positive observational associations
+between BMI and IHD are causal.
+
+**Methods and Findings:** In 75,627 individuals taken from two population-based and one case-control study in Copenhagen,
+we measured BMI, ascertained 11,056 IHD events, and genotyped FTO(rs9939609), MC4R(rs17782313), and
+TMEM18(rs6548238). Using genotypes as a combined allele score in instrumental variable analyses, the causal odds ratio
+(OR) between BMI and IHD was estimated and compared with observational estimates. The allele score-BMI and the allele
+score-IHD associations used to estimate the causal OR were also calculated individually. In observational analyses the OR for
+IHD was 1.26 (95% CI 1.19–1.34) for every 4 kg/m2 increase in BMI. A one-unit allele score increase associated with a 0.28 kg/
+m2 (95 CI% 0.20–0.36) increase in BMI and an OR for IHD of 1.03 (95% CI 1.01–1.05) (corresponding to an average 1.68 kg/m2
+BMI increase and 18% increase in the odds of IHD for those carrying all six BMI increasing alleles). In instrumental variable
+analysis using the same allele score the causal IHD OR for a 4 kg/m2 increase in BMI was 1.52 (95% CI 1.12–2.05).
+
+**Conclusions:** For every 4 kg/m2 increase in BMI, observational estimates suggested a 26% increase in odds for IHD while
+causal estimates suggested a 52% increase. These data add evidence to support a causal link between increased BMI and
+IHD risk, though the mechanism may ultimately be through intermediate factors like hypertension, dyslipidemia, and type 2
+diabetes. This work has important policy implications for public health, given the continuous nature of the BMI-IHD
+association and the modifiable nature of BMI. This analysis demonstrates the value of observational studies and their ability
+to provide unbiased results through inclusion of genetic data avoiding confounding, reverse causation, and bias.
+
+**Additional Information.** Please access these Web sites via
+the online version of this summary at http://dx.doi.org/10.1371/journal.pmed.1001212.
+
+- The American Heart Association provides information about IHD and tips on keeping the heart healthy, including weight management; it also provides personal stories about IHD
+- The UK National Health Service Choices website provides  information about IHD, including information on prevention and personal stories about IHD
+- Information is available from the British Heart Foundation on heart disease and keeping the heart healthy
+- The US National Heart Lung and Blood Institute also provides information on IHD (in English and Spanish)
+- MedlinePlus provides links to many other sources of information on IHD (in English and Spanish)
+- Wikipedia has a page on Mendelian randomization (note: Wikipedia is a free online encyclopedia that anyone can edit; available in several languages)
+
+## Methods
+
+### Participants
+
+All participants were white and of Danish descent; this information is available through the national Danish Central Person Registry. No participants appeared in more than one of the three studies. The studies were approved by Danish ethical committees and Herlev Hospital (формул как таковых в статье нет, поэтому вот так):
+
+$$
+x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
+$$
+
+### Body Mass Index
+
+BMI was calculated as measured weight (kg) divided by measured height squared: $\text{BMI} = \frac{m}{h^2}$. To exclude influence of age and sex on our results, BMI was standardised into age- and sex-adjusted Z-scores within each study separately.
+
+<p align="center">
+  <img src="./images/img.png" alt="Meta-analysis forest plots of the relationships between FTO rs9939609, MC4R rs17782313, and TMEM18 rs6548238 allele score and IHD" width="550">
+</p>
+
+### BMI and IHD Risk: Instrumental Variable Causal Estimate Using Allele Score
+
+An instrumental variable analysis using allele score examines the causal effect of a lifecourse change in BMI on the risk of IHD
+
+> Instrumental variable estimates based on the use of individual SNPs gave broadly similar results, but with reduced statistical power.
+
+Also instrumental variable estimates from a logistic structural mean model gave similar estimated causal ORs (Figure S3). In these models there was no evidence against the joint validity of using these SNPs as multiple instruments (CGPS, $p$ = 0.97; CCHS, $p$ = 0.91).
+
+
+| Study | OR (95% CI) | OR (95% CI) | OR (95% CI) |
+|:------|:------------|:---------------|:---------------|
+| CGPS | 1.23 (1.19–1.28) | 1.21 (1.17–1.24) | 1.22 (1.18–1.26) |
+| CCHS | 1.31 (1.23–1.39) | 1.31 (1.24–1.38) | 1.22 (1.15–1.29) |
+| Pooled | 1.27 (1.19–1.34) | 1.25 (1.16–1.36) | 1.22 (1.18–1.26) |
+
+: **Table 1.** Observational ORs for IHD per $4 kg/m^2$ increase in BMI.
+
+## References
+
+1. Manson JE, Colditz GA, Stampfer MJ, Willett WC, Rosner B, et al. (1990) A prospective study of obesity and risk of coronary heart disease in women. N Engl J Med 322: 882–889.
+2. Prospective Studies C, Whitlock G, Lewington S, Sherliker P, Clarke R, et al. (2009) Body-mass index and cause-specific mortality in 900 000 adults: collaborative analyses of 57 prospective studies. Lancet 373: 1083–1096.
+3. Ni Mhurchu C, Rodgers A, Pan WH, Gu DF, Woodward M, et al. (2004) Body mass index and cardiovascular disease in the Asia-Pacific Region: an overview of 33 cohorts involving 310 000 participants. Int J Epidemiol 33: 751–758.
+
+
+
+
+
+
