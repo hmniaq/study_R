@@ -8,7 +8,7 @@ output: html_document
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-[ссылка на github-репозиторий](https://github.com/hmniaq/study_R)
+[ссылка на github-репозиторий](https://github.com/hmniaq/study_R/tree/master/rmd)
 
 # The Effect of Elevated Body Mass Index on Ischemic Heart Disease Risk: Causal Estimates from a Mendelian Randomisation Approach
 
