@@ -1,0 +1,101 @@
+---
+title: "data_functions: Отслеживание загрязнения воздуха"
+output: html_document
+author: "Andrey Kuznetsov"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+[ссылка на github-репозиторий](https://github.com/hmniaq/study_R/tree/master/data_functions_1)
+
+# Задание 1
+
+```{r first_function}
+getMean <- function(folder, type, id = 1:332) {
+  values <- numeric()
+
+  for (i in id) {
+    file <- file.path(folder, sprintf("%03d.csv", i))
+    dat <- read.csv(file)
+    values <- c(values, dat[[type]])
+  }
+
+  mean(values, na.rm = TRUE)
+}
+```
+
+Результаты работы функции:
+
+```{r results1}
+getMean("data", "sulfate", 1:10)
+getMean("data", "nitrate", 70:72)
+getMean("data", "nitrate", 23)
+```
+
+# Задание 2
+
+```{r second_function}
+getCompleteObservation <- function(folder, id = 1:332) {
+  result <- data.frame(id = id, count = integer(length(id)))
+
+  for (i in seq_along(id)) {
+    file <- file.path(folder, sprintf("%03d.csv", id[i]))
+    dat <- read.csv(file)
+    result$count[i] <- sum(complete.cases(dat))
+  }
+
+  result
+}
+```
+
+Результаты работы функции:
+
+```{r results2}
+getCompleteObservation("data", 1)
+getCompleteObservation("data", c(2, 4, 8, 10, 12))
+getCompleteObservation("data", 30:25)
+getCompleteObservation("data", 3)
+```
+
+# Задание 3
+
+```{r third_function}
+getCorrelation <- function(folder, limen = 0) {
+  correlations <- numeric()
+
+  for (i in 1:332) {
+    file <- file.path(folder, sprintf("%03d.csv", i))
+    dat <- read.csv(file)
+    complete <- dat[complete.cases(dat), ]
+
+    if (nrow(complete) > limen) {
+      correlations <- c(correlations, cor(complete$sulfate, complete$nitrate))
+    }
+  }
+
+  correlations
+}
+```
+
+Результаты работы функции:
+
+```{r results3}
+res <- getCorrelation("data", 150)
+head(res)
+summary(res)
+
+
+res <- getCorrelation("data", 400)
+head(res)
+summary(res)
+
+res <- getCorrelation("data", 5000)
+summary(res)
+length(res)
+
+res <- getCorrelation("data")
+summary(res)
+length(res)
+```
