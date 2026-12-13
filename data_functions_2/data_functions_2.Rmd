@@ -1,0 +1,75 @@
+---
+title: "data_functions_2: Область видимости. Кэширование обратной матрицы"
+output: html_document
+author: "Andrey Kuznetsov"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+[ссылка на github-репозиторий](https://github.com/hmniaq/study_R/tree/master/data_functions_2)
+
+Функция для создания специального объекта «матрица», который может кэшировать свою обратную матрицу. 
+
+```{r generateMatrix}
+generateMatrix <- function(x = matrix()) {
+  inverse <- NULL
+
+  set <- function(y) {
+    x <<- y
+    inverse <<- NULL
+  }
+  get <- function() x
+  setInverse <- function(value) inverse <<- value
+  getInverse <- function() inverse
+
+  list(set = set, get = get,
+       setInverse = setInverse, 
+       getInverse = getInverse)
+}
+```
+
+Функция для вычисления обратной матрицы для специальной «матрицы», возвращаемой функцией **generateMatrix**. Если обратная матрица уже была вычислена (и матрица не изменилась), функция **cacheInverseMatrix** должна получить обратную матрицу из кеша. 
+
+```{r cacheInverseMatrix}
+cacheInverseMatrix <- function(x, ...) {
+  inverse <- x$getInverse()
+  if (!is.null(inverse)) {
+    message("получение закешированных данных")
+    return(inverse)
+  }
+
+  data <- x$get()
+  inverse <- solve(data, ...)
+  x$setInverse(inverse)
+  inverse
+}
+```
+
+Прогон на 1000 повторах
+
+```{r test}
+set.seed(13)
+x <- matrix(rnorm(100 * 100), nrow = 100)
+generated_x <- generateMatrix(x)
+
+inverse <- cacheInverseMatrix(generated_x)
+
+n <- 1000
+
+time_without_cache <- system.time(
+  for (i in 1:n) {
+    solve(x)
+  }
+)["elapsed"]
+
+time_with_cache <- system.time(
+  for (i in 1:n) {
+    suppressMessages(cacheInverseMatrix(generated_x))
+  }
+)["elapsed"]
+
+cat("Без кэширования: ", time_without_cache)
+cat("С кэшированием: ", time_with_cache)
+```
